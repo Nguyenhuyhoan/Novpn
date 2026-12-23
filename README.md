@@ -4,7 +4,7 @@
 
 `ldprobe` is a research note and diagnostic PoC: a normal sandboxed iOS app on iOS 26.4+ / 27 can reach its own `lockdownd` (TCP 62078) **without any loopback VPN**, as long as a locally deliverable, non-loopback, non-point-to-point IPv4 interface exists.
 
-Tested on iOS 27.0 and 27.0.1. The `lockdownd` peer/source-address check that motivates the iOS 26.4+ range applies from iOS 26.4, but iOS 26.4–26.x and earlier builds were not tested here.
+Tested on iOS 26.4.2, 27.0, and 27.0.1. The `lockdownd` peer/source-address check applies from iOS 26.4+; other builds (including earlier iOS 26.4.x) were not tested here.
 
 The technique combines an IPv4-mapped IPv6 destination on a dual-stack socket with `IPV6_BOUND_IF = lo0` (to bypass the sandbox's local port-62078 rule), sourced from a local interface address that `lockdownd`'s iOS 26.4+ peer check accepts. `QueryType` returns `com.apple.mobile.lockdown`.
 
